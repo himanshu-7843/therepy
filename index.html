@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elite Aura Premium</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#d4af37;
+  --gold2:#ffe680;
+  --cream:#e6d7a8;
+  --cream2:#cbb88a;
+  --bg:#000;
+  --card:#0f0f0f;
+}
+body{
+  font-family:'Poppins',sans-serif;
+  background:var(--bg);
+  color:#fff;
+  overflow-x:hidden;
+}
+
+
+/* GOLD GLOW BACKGROUND */
+body::before{
+  content:"";
+  position:fixed;
+  width:200%;
+  height:200%;
+  background:radial-gradient(circle,rgba(212,175,55,.12),transparent 60%);
+  top:-50%;
+  left:-50%;
+  animation:rotateGlow 15s linear infinite;
+  z-index:-1;
+}
+
+@keyframes rotateGlow{
+  0%{transform:rotate(0deg)}
+  100%{transform:rotate(360deg)}
+}
+
+.section{max-width:1200px;margin:auto;padding:70px 20px}
+
+h1,h2{
+  font-family:'Playfair Display',serif;
+  color:#ffd700;
+  text-shadow:0 0 20px rgba(255,215,0,.5);
+}
+
+/* HERO */
+.hero{
+  position:relative;
+  height:90vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  overflow:hidden;
+}
+.hero::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle at 20% 20%,rgba(212,175,55,.28),transparent 38%),
+    radial-gradient(circle at 80% 30%,rgba(255,230,128,.16),transparent 44%),
+    linear-gradient(to bottom,rgba(0,0,0,.05),rgba(0,0,0,.65));
+  z-index:1;
+}
+.hero::before{
+  content:"";
+  position:absolute;
+  left:-20%;
+  top:-20%;
+  width:140%;
+  height:140%;
+  background:conic-gradient(from 180deg,rgba(212,175,55,.18),transparent 30%,rgba(255,230,128,.14),transparent 65%,rgba(212,175,55,.18));
+  filter:blur(24px);
+  opacity:.55;
+  animation:spinSlow 22s linear infinite;
+  z-index:0;
+}
+@keyframes spinSlow{
+  from{transform:rotate(0deg)}
+  to{transform:rotate(360deg)}
+}
+
+/* floating sparkles */
+.sparkles{
+  position:absolute;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  opacity:.9;
+}
+.sparkle{
+  position:absolute;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:rgba(255,215,0,.95);
+  box-shadow:0 0 18px rgba(255,215,0,.9);
+  animation:twinkle 2.6s ease-in-out infinite;
+}
+@keyframes twinkle{
+  0%,100%{transform:translateY(0) scale(.9);opacity:.55}
+  50%{transform:translateY(-10px) scale(1.2);opacity:1}
+}
+
+
+.slide{position:absolute;width:100%;height:100%;opacity:0;transition:1s}
+.slide img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  filter:brightness(.45) contrast(1.1);
+}
+
+.active{opacity:1}
+
+.hero-content{position:relative;z-index:2}
+.hero h1{font-size:clamp(42px,7vw,72px)}
+.hero p{max-width:600px;margin:20px auto;color:#e6d7a8}
+
+.btn{
+  margin-top:25px;
+  padding:16px 32px;
+  border:none;
+  border-radius:999px;
+  background:linear-gradient(135deg,#d4af37,#ffe680);
+  font-weight:800;
+  cursor:pointer;
+  box-shadow:0 0 25px rgba(255,215,0,.5);
+  transition:.3s;
+}
+
+.btn:hover{
+  transform:scale(1.07);
+  box-shadow:0 0 40px rgba(255,215,0,.8);
+}
+
+/* SERVICES */
+.services{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:25px;
+}
+
+.card{
+  position:relative;
+  background:#111;
+  border-radius:20px;
+  overflow:hidden;
+  border:1px solid rgba(255,215,0,.3);
+  transition:.35s;
+  box-shadow:0 0 20px rgba(255,215,0,.1);
+}
+
+.card::after{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  background:linear-gradient(120deg,transparent 20%,rgba(255,215,0,.22),transparent 55%);
+  transform:translateX(-60%);
+  opacity:0;
+  transition:.45s;
+  pointer-events:none;
+}
+
+.card:hover{
+  transform:translateY(-10px);
+  box-shadow:0 0 50px rgba(255,215,0,.45);
+}
+
+.card:hover::after{
+  opacity:1;
+  transform:translateX(60%);
+}
+
+
+.card img{height:230px;width:100%;object-fit:cover}
+
+.card-content{padding:18px}
+.card-content h3{color:#ffd700}
+.card-content p{font-size:14px;color:#cbb88a}
+
+/* GALLERY */
+.scroll{
+  display:flex;
+  gap:15px;
+  overflow-x:auto;
+}
+
+.scroll img{
+  height:300px;
+  width:280px;
+  object-fit:cover;
+  flex:0 0 auto;
+  border-radius:16px;
+  border:2px solid rgba(255,215,0,.3);
+  box-shadow:0 0 20px rgba(255,215,0,.2);
+  transition:.35s;
+}
+.scroll img:hover{
+  transform:translateY(-6px) scale(1.03);
+  box-shadow:0 0 45px rgba(255,215,0,.35);
+}
+
+
+/* FORM */
+.booking-wrap{
+  display:grid;
+  grid-template-columns:.9fr 1.1fr;
+  gap:28px;
+  align-items:stretch;
+}
+
+.booking-info{
+  padding:32px;
+  border-radius:28px;
+  background:
+    linear-gradient(to top,rgba(0,0,0,.88),rgba(0,0,0,.35)),
+    url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=900&q=80') center/cover;
+  border:1px solid rgba(255,215,0,.3);
+  box-shadow:0 0 35px rgba(255,215,0,.18);
+  min-height:520px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+
+.booking-info h3{
+  font-family:'Playfair Display',serif;
+  color:#ffd700;
+  font-size:38px;
+  line-height:1.1;
+  text-shadow:0 0 20px rgba(255,215,0,.45);
+}
+
+.booking-info p{
+  color:#e6d7a8;
+  margin-top:14px;
+  line-height:1.7;
+}
+
+.trust-chips{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:22px;
+}
+
+.trust-chips span{
+  padding:10px 13px;
+  border-radius:999px;
+  background:rgba(0,0,0,.55);
+  border:1px solid rgba(255,215,0,.28);
+  color:#ffe680;
+  font-size:13px;
+  font-weight:700;
+}
+
+.form{
+  position:relative;
+  background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.025));
+  padding:32px;
+  border-radius:28px;
+  border:1px solid rgba(255,215,0,.32);
+  box-shadow:0 0 45px rgba(255,215,0,.2), inset 0 0 30px rgba(255,255,255,.03);
+  backdrop-filter:blur(18px);
+  overflow:hidden;
+}
+
+.form::before{
+  content:"";
+  position:absolute;
+  width:220px;
+  height:220px;
+  right:-80px;
+  top:-80px;
+  background:radial-gradient(circle,rgba(255,215,0,.22),transparent 66%);
+}
+
+.form-title{
+  position:relative;
+  margin-bottom:16px;
+}
+
+.form-title h3{
+  color:#ffd700;
+  font-size:28px;
+  margin-bottom:6px;
+}
+
+.form-title p{
+  color:#cbb88a;
+  font-size:14px;
+  line-height:1.6;
+}
+
+.input-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+
+.field label{
+  display:block;
+  color:#ffe680;
+  font-size:13px;
+  font-weight:800;
+  margin:14px 0 7px;
+}
+
+input,select,textarea{
+  width:100%;
+  padding:15px 15px;
+  border-radius:15px;
+  border:1px solid rgba(255,215,0,.22);
+  background:rgba(0,0,0,.55);
+  color:#fff;
+  outline:none;
+  font-family:'Poppins',sans-serif;
+  transition:.25s;
+}
+
+input:focus,select:focus,textarea:focus{
+  border-color:#ffe680;
+  box-shadow:0 0 20px rgba(255,215,0,.22);
+}
+
+textarea{
+  min-height:105px;
+  resize:vertical;
+}
+
+.submit{
+  width:100%;
+  margin-top:18px;
+  padding:17px;
+  border:none;
+  border-radius:16px;
+  background:linear-gradient(135deg,#d4af37,#ffe680,#d4af37);
+  font-weight:900;
+  font-size:16px;
+  cursor:pointer;
+  color:#090700;
+  box-shadow:0 0 26px rgba(255,215,0,.48);
+  transition:.3s;
+}
+
+.submit:hover{
+  transform:translateY(-3px);
+  box-shadow:0 0 45px rgba(255,215,0,.85);
+}
+
+.submit:active{transform:scale(.97)}
+.submit:disabled{background:#888;box-shadow:none;cursor:not-allowed}
+
+.form-note{
+  color:#9f916a;
+  font-size:12px;
+  line-height:1.6;
+  margin-top:12px;
+}
+
+@media(max-width:850px){
+  .booking-wrap{grid-template-columns:1fr}
+  .booking-info{min-height:360px}
+}
+
+@media(max-width:520px){
+  .section{padding:52px 14px}
+  .form,.booking-info{padding:22px;border-radius:22px}
+  .input-row{grid-template-columns:1fr;gap:0}
+  .booking-info h3{font-size:31px}
+}
+
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="slide active"><img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874"></div>
+  <div class="slide"><img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35"></div>
+  <div class="slide"><img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1"></div>
+
+  <div class="sparkles" aria-hidden="true">
+    <span class="sparkle" style="left:12%;top:58%;animation-delay:-.4s"></span>
+    <span class="sparkle" style="left:28%;top:28%;animation-delay:-1.2s"></span>
+    <span class="sparkle" style="left:44%;top:62%;animation-delay:-2.1s"></span>
+    <span class="sparkle" style="left:63%;top:34%;animation-delay:-.9s"></span>
+    <span class="sparkle" style="left:78%;top:56%;animation-delay:-1.7s"></span>
+  </div>
+
+  <div class="hero-content">
+    <div style="display:inline-flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:16px">
+      <span style="padding:10px 14px;border-radius:999px;background:rgba(0,0,0,.45);border:1px solid rgba(255,215,0,.3);color:#ffe680;font-weight:800;font-size:13px;box-shadow:0 0 18px rgba(255,215,0,.12)">5★ Home Luxury</span>
+      <span style="padding:10px 14px;border-radius:999px;background:rgba(0,0,0,.45);border:1px solid rgba(255,215,0,.3);color:#ffe680;font-weight:800;font-size:13px;box-shadow:0 0 18px rgba(255,215,0,.12)">WhatsApp Ready</span>
+    </div>
+
+    <h1>Elite Aura</h1>
+    <p>Luxury in-home massage where relaxation meets a deeper, unforgettable experience.</p>
+    <button class="btn" onclick="scrollToForm()">Book Session</button>
+  </div>
+</section>
+
+
+<!-- SERVICES -->
+<section class="section">
+  <h2>Massage Services</h2>
+  <div class="services">
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874">
+      <div class="card-content">
+        <h3>Full Body Relaxation</h3>
+        <p>Deep, smooth techniques that melt stress and calm your body.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35">
+      <div class="card-content">
+        <h3>stone Massage/wood sculping </h3>
+        <p>Reflex stimulation for mental calm and sensory relaxation.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1">
+      <div class="card-content">
+        <h3>Premium Session</h3>
+        <p>A slow, indulgent experience designed for total comfort.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section">
+  <h2>Experience</h2>
+  <div class="scroll">
+    <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874">
+    <img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35">
+    <img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1">
+  </div>
+</section>
+
+<!-- FORM -->
+<section class="section" id="form">
+  <h2>Book Your Elite Session</h2>
+  <div class="booking-wrap">
+    <div class="booking-info">
+      <div>
+        <h3>Private Luxury Massage At Your Home</h3>
+        <p>Choose your therapy, preferred time and comfort level. Our enquiry flow is simple, premium and WhatsApp-ready.</p>
+        <div class="trust-chips">
+          <span>Premium Setup</span>
+          <span>Home Visit</span>
+          <span>₹600 - ₹1200</span>
+          <span>Fast WhatsApp Reply</span>
+        </div>
+      </div>
+      <p>“Relaxation that feels personal, calm and unforgettable.”</p>
+    </div>
+
+    <div class="form">
+      <div class="form-title">
+        <h3>Send Enquiry</h3>
+        <p>Fill details and your message will open directly on WhatsApp.</p>
+      </div>
+
+      <div class="input-row">
+        <div class="field">
+          <label>Your Name</label>
+          <input id="name" type="text" placeholder="Enter your name">
+        </div>
+        <div class="field">
+          <label>Phone Number</label>
+          <input id="phone" type="tel" placeholder="Enter phone number">
+        </div>
+      </div>
+
+      <div class="input-row">
+        <div class="field">
+          <label>Select Service</label>
+          <select id="service">
+            <option>Full Body Massage</option>
+            <option>Head Massage</option>
+            <option>Hot Stone Therapy</option>
+            <option>Wood Therapy</option>
+            <option>Premium Private Session</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Budget Range</label>
+          <select id="budget">
+            <option>₹600 - ₹799</option>
+            <option>₹800 - ₹999</option>
+            <option>₹1000 - ₹1200</option>
+            <option>Premium Package</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="input-row">
+        <div class="field">
+          <label>Preferred Time</label>
+          <select id="time">
+            <option>Morning</option>
+            <option>Afternoon</option>
+            <option>Evening</option>
+            <option>Night</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Location</label>
+          <input id="location" type="text" placeholder="Area / City">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Special Request</label>
+        <textarea id="message" placeholder="Any preference, package details or timing request..."></textarea>
+      </div>
+
+      <div class="form-note" id="waPreviewChip" style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <span style="padding:10px 13px;border-radius:999px;background:rgba(0,0,0,.55);border:1px solid rgba(255,215,0,.28);color:#ffe680;font-size:13px;font-weight:800;box-shadow:0 0 18px rgba(255,215,0,.10)">WhatsApp message preview →</span>
+        <span id="waPreviewText" style="color:#e6d7a8;font-size:13px;line-height:1.6">Hi I want massage</span>
+      </div>
+
+      <button class="submit" id="btn">Send Premium Enquiry</button>
+      <div class="form-note">Button responsive hai: mobile pe full width, click ke baad sending state aur WhatsApp enquiry message auto-ready.</div>
+
+    </div>
+  </div>
+</section>
+
+<script>
+function scrollToForm(){document.getElementById('form').scrollIntoView({behavior:'smooth'})}
+
+let slides=document.querySelectorAll('.slide');
+let index=0;
+setInterval(()=>{
+slides[index].classList.remove('active');
+index=(index+1)%slides.length;
+slides[index].classList.add('active');
+},3000);
+
+const btn=document.getElementById("btn");
+const waPreviewText=document.getElementById("waPreviewText");
+const messageEl=document.getElementById("message");
+const serviceEl=document.getElementById("service");
+const budgetEl=document.getElementById("budget");
+const timeEl=document.getElementById("time");
+const locationEl=document.getElementById("location");
+
+function buildWhatsAppText(){
+  const name=document.getElementById("name").value.trim() || "";
+  const phone=document.getElementById("phone").value.trim() || "";
+  const service=serviceEl.value;
+  const budget=budgetEl.value;
+  const time=timeEl.value;
+  const location=locationEl.value.trim() || "";
+  const extra=messageEl.value.trim() || "";
+
+  let lines=[];
+  lines.push(`Hi! I want a massage session.`);
+  if(name) lines.push(`Name: ${name}`);
+  if(phone) lines.push(`Phone: ${phone}`);
+  lines.push(`Service: ${service}`);
+  lines.push(`Budget: ${budget}`);
+  lines.push(`Preferred time: ${time}`);
+  if(location) lines.push(`Location: ${location}`);
+  if(extra) lines.push(`Request: ${extra}`);
+  return lines.join("\n");
+}
+
+function refreshPreview(){
+  const txt=buildWhatsAppText();
+  if(waPreviewText) waPreviewText.textContent=txt.replace(/\n/g," • ");
+}
+
+// Update preview on inputs
+["name","phone","service","budget","time","location","message"].forEach(id=>{
+  const el=document.getElementById(id);
+  if(!el) return;
+  el.addEventListener("input",refreshPreview);
+  el.addEventListener("change",refreshPreview);
+});
+refreshPreview();
+
+btn.onclick=()=>{
+btn.innerText="Sending...";
+setTimeout(()=>{
+  const text=buildWhatsAppText();
+  const encoded=encodeURIComponent(text);
+  window.open(`https://wa.me/917843054155?text=${encoded}`,"_blank");
+  btn.innerText="Sent ✔";
+},800)
+}
+
+</script>
+
+</body>
+</html>
